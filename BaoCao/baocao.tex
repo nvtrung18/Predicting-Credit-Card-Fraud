@@ -1,0 +1,379 @@
+\documentclass[9pt, conference, a4paper, compsocconf]{IEEEtran}
+\usepackage{amsmath,amsxtra,amssymb,amsthm,latexsym,amscd,amsfonts}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[top=2.7cm, bottom = 5.4cm, left=2.72cm, right = 2.85cm]{geometry}
+\headsep = 0.7cm
+\headheight = 1.0cm 
+\footskip = 1.0cm
+\voffset = -0.74 cm 
+%%%%
+\usepackage{balance}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{cite}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}   
+\usepackage{tabularx}  
+\usepackage{xcolor}
+\usepackage{amsmath,amsxtra,amssymb,amsthm,latexsym,amscd,amsfonts}
+\usepackage{pgfplots}
+\usepackage{multirow}
+\pgfplotsset{compat=1.17} 
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}  
+\usetikzlibrary{arrows.meta}  
+\usetikzlibrary{shapes}      
+\usetikzlibrary{calc}      
+\usetikzlibrary{fit}          
+\usepackage[english]{babel} %Figure ... English (có thể bỏ đi nếu bài viết tiếng Việt)
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+%\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+\renewcommand{\sectionmark}[1]{\markright{\MakeUppercase{#1}}{}}
+\renewcommand{\headrulewidth}{0pt}
+\ifCLASSINFOpdf
+\usepackage{graphicx}
+  \DeclareGraphicsExtensions{.pdf,.jpeg,.png,.jpg}
+\else
+\usepackage{graphicx}
+  \DeclareGraphicsExtensions{.eps}
+\fi
+\usepackage{array}
+\usepackage{url}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\_\do\-}
+\makeatother
+\urlstyle{tt}
+\newcommand{\code}[1]{\path{#1}}
+
+\usepackage{caption}
+\captionsetup{
+  font={footnotesize}, 
+  justification=centering,
+  singlelinecheck=false
+}
+\usepackage[font=footnotesize]{subfig}
+
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+\def\@oddhead{\hfil \small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}\hfil}%
+	\def\@evenhead{\hfil\small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}\hfil}}%
+		\def\@oddfoot{\scriptsize \thepage \hfil }%
+		\def\@evenfoot{\scriptsize \hfil \thepage}
+	}
+}
+
+\def\@maketitle{%
+  \newpage
+  \null
+  \begin{center}%
+    {%
+      \fontsize{16}{18}\selectfont
+      \bfseries \@title \par
+    }%
+    \vskip 4em%
+    {%
+    \fontsize{9}{3.5}\selectfont
+      
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par
+    }%
+  \end{center}%
+  \par
+}
+
+\renewenvironment{abstract}
+  {\normalfont
+   \if@twocolumn
+     \@IEEEabskeysecsize\bfseries\textit{\abstractname}: 
+   \else
+     \begin{center}\@IEEEabskeysecsize\textbf{\abstractname}\end{center}
+     \@IEEEabskeysecsize
+     \setlength{\parindent}{0pt}   % ← tắt thụt đầu dòng
+     \noindent
+   \fi}
+  {\par}
+
+\renewenvironment{abstract}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \setlength{\parindent}{0pt}
+   \noindent
+   \if@twocolumn
+     \bfseries\textit{\abstractname}: 
+   \else
+     \begin{center}\textbf{\abstractname}\end{center}
+   \fi}
+  {\par}
+  
+\renewenvironment{IEEEkeywords}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \vspace{0.3em}       
+   \setlength{\parindent}{0pt}
+   \noindent
+   {\bfseries\itshape \IEEEkeywordsname: }\ignorespaces}
+  {\par}
+
+\def\IEEEbibitemsep{1.5pt plus .5pt}
+
+\makeatother
+
+
+
+\makeatletter
+\AtBeginDocument{
+  \renewcommand{\abstractname}{Tóm tắt}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\refname}{Tài liệu tham khảo}
+}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\makeatother
+
+
+
+\begin{document}
+\pagenumbering{gobble}
+\fontsize{9}{10}
+\selectfont
+
+\fancyhead[RE,LO]{\centering{\small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}}}}
+
+
+% end of customization
+
+%
+% paper titleLarge
+% can use linebreaks \\ within to get better formatting as desired
+\title{Phát hiện gian lận thẻ tín dụng trên dữ liệu bảng: so sánh học máy cổ điển, học sâu và mô hình kết hợp}
+
+\author{\IEEEauthorblockN{Lê Trung Hiếu\IEEEauthorrefmark{1}, Nguyễn Văn Trung\IEEEauthorrefmark{2}}
+	\IEEEauthorblockA{\IEEEauthorrefmark{1}MSSV 24021475, Hà Nội, Email: 24021475@vnu.edu.vn}
+	\IEEEauthorblockA{\IEEEauthorrefmark{2}MSSV 23021745, Hà Nội}
+}
+
+\maketitle
+
+\begin{abstract}
+Báo cáo trình bày lời giải cho cuộc thi Kaggle Playground Series S6E11 về phát hiện giao dịch thẻ tín dụng gian lận. Dữ liệu gồm 699960 giao dịch có nhãn, trong đó khoảng 1,67 phần trăm là gian lận. Nhóm chia công việc thành hai nhánh dùng chung một phép chia dữ liệu và cùng hạt giống ngẫu nhiên: nhánh học máy cổ điển với LightGBM, XGBoost và hồi quy logistic, và nhánh học sâu với mạng MLP và TabNet. Sau đó hai nhánh được kết hợp bằng trung bình theo thứ hạng với trọng số học trên dự đoán out-of-fold. Nhánh học máy tốt nhất đạt điểm công khai 0,94918, nhánh học sâu tốt nhất đạt 0,94263, và mô hình kết hợp đạt 0,94988. Kết quả cho thấy mạng nơ-ron dùng embedding tuần hoàn cho cột số gần bằng cây quyết định về độ chính xác riêng, và đóng góp thông tin bổ sung khi kết hợp.
+\end{abstract}
+
+\begin{IEEEkeywords}
+\textbf{\textit{phát hiện gian lận; dữ liệu bảng; LightGBM; mạng MLP; kết hợp mô hình; ROC-AUC
+}}
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+
+\section{Giới thiệu}
+Gian lận thẻ tín dụng gây thiệt hại lớn cho ngân hàng và khách hàng, và cần được phát hiện tự động từ đặc trưng của từng giao dịch. Bài toán có hai khó khăn chính: lớp gian lận rất hiếm nên dữ liệu mất cân bằng, và dữ liệu ở dạng bảng với cả cột số, cột phân loại và cột nhị phân. Trên dữ liệu bảng, các mô hình cây tăng cường gradient thường là lựa chọn mạnh \cite{lightgbm,xgboost}, trong khi mạng nơ-ron cần cách biểu diễn đặc trưng phù hợp mới cạnh tranh được \cite{plr}.
+
+Bài toán lấy từ cuộc thi Kaggle Playground Series S6E11 \cite{kaggle}. Với mỗi giao dịch trong tập kiểm tra, mô hình dự đoán xác suất gian lận, và kết quả được đánh giá bằng diện tích dưới đường cong ROC (ROC-AUC).
+
+Nhóm có hai thành viên. Lê Trung Hiếu làm nhánh học máy cổ điển. Nguyễn Văn Trung làm nhánh học sâu. Hai nhánh dùng chung phép chia dữ liệu và hạt giống ngẫu nhiên, nên kết quả so sánh trực tiếp được với nhau. Đóng góp của báo cáo gồm:
+\begin{itemize}
+\item Một quy trình đánh giá chung, gồm phép chia phân tầng 80/20 với hạt giống 9 và 5 fold phân tầng cùng hạt giống.
+\item Một chuỗi thí nghiệm học máy từ mô hình cơ sở đến tập hợp cây nông có đặc trưng phần thập phân.
+\item Một chuỗi thí nghiệm học sâu từ MLP cơ sở đến MLP dùng embedding tuần hoàn cho cột số, chạy trung bình nhiều hạt giống.
+\item Một mô hình kết hợp hai nhánh, được chọn bằng kiểm định chéo lồng nhau thay vì điểm bảng xếp hạng.
+\end{itemize}
+Mã nguồn có tại \url{https://github.com/nvtrung18/Predicting-Credit-Card-Fraud}.
+
+\section{Dữ liệu và cách đánh giá}
+\subsection{Dữ liệu}
+Tập huấn luyện có 699960 dòng. Tập kiểm tra và tập mẫu nộp bài có 299984 dòng. Nhóm kiểm tra không có giá trị thiếu và không có dòng trùng lặp. Có 11689 giao dịch gian lận, chiếm 1,67 phần trăm, tỷ lệ giữa hai lớp khoảng 59:1.
+
+Sau khi bỏ cột \code{id} và nhãn, mỗi giao dịch có 24 đặc trưng gốc:
+\begin{itemize}\raggedright
+\item 13 cột số, ví dụ \code{amount_usd}, \code{distance_from_home_km}, \code{account_balance_usd}, \code{velocity_score}, \code{merchant_risk_score}.
+\item 6 cột nhị phân, ví dụ \code{is_foreign_transaction}, \code{used_vpn}, \code{ip_country_mismatch}.
+\item 5 cột phân loại: \code{merchant_category}, \code{card_type}, \code{auth_method}, \code{channel}, \code{device_type}.
+\end{itemize}
+
+\subsection{Phép chia dữ liệu}
+Do lớp gian lận hiếm, nhóm dùng chia phân tầng để giữ tỷ lệ lớp. Có hai phép chia, cùng dùng hạt giống 9.
+\begin{itemize}
+\item Chia một lần 80/20: 559968 dòng huấn luyện (9351 gian lận) và 139992 dòng kiểm định (2338 gian lận). Phép chia này dùng cho các thí nghiệm ban đầu.
+\item 5 fold phân tầng: mỗi fold có khoảng 139992 dòng và tỷ lệ gian lận khoảng 1,67 phần trăm. Mọi mô hình ở giai đoạn kết hợp đều được đánh giá trên các fold này, và dự đoán out-of-fold (OOF) phủ toàn bộ tập huấn luyện.
+\end{itemize}
+
+\subsection{Chỉ số}
+Chỉ số chính là ROC-AUC. Chỉ số phụ là độ chính xác trung bình (AP), tức PR-AUC, phù hợp hơn khi lớp dương hiếm. Cả hai tính trực tiếp từ xác suất dự đoán, không cần chọn ngưỡng.
+
+\section{Nhánh học máy cổ điển}
+\subsection{Mô hình cơ sở}
+Mô hình cơ sở gồm hồi quy logistic và LightGBM với tham số mặc định. Trên tập kiểm định 20 phần trăm, hồi quy logistic đạt ROC-AUC 0,94192 và LightGBM đạt 0,94525 (AP 0,49236).
+
+\subsection{Đặc trưng và mất cân bằng lớp}
+Nhóm thêm 7 đặc trưng mô tả hành vi tài chính, gồm \code{amt_to_cat_mean}, \code{is_night_txn}, \code{risk_flag_sum}, \code{amt_to_balance_ratio}, \code{log_distance_km}, \code{txn_velocity_rate} và \code{merchant_velocity_risk}. Để xử lý mất cân bằng, nhóm đặt \code{scale_pos_weight} bằng 5. Kết quả là ROC-AUC 0,94465 và AP 0,49683. AP tăng so với mô hình cơ sở, còn ROC-AUC thấp hơn một chút.
+
+\subsection{Tối ưu siêu tham số và kiểm định chéo}
+Nhóm chạy LightGBM trên 5 fold phân tầng với \code{num_leaves}=45, \code{max_depth}=8, \code{feature_fraction}=0,85 và \code{bagging_fraction}=0,85. ROC-AUC theo từng fold là 0,94597, 0,94217, 0,94442, 0,94758 và 0,94552, trung bình 0,94513 với độ lệch chuẩn 0,00180. ROC-AUC OOF toàn bộ là 0,94509 và AP là 0,49867.
+
+\subsection{Tập hợp cây nông}
+Dữ liệu có nhiều quan hệ gần với tổng hợp của các tín hiệu đơn giản, nên cây nông (độ sâu thấp) ít quá khớp hơn. Nhóm xây một tập hợp gồm ba mô hình LightGBM với \code{num_leaves} bằng 3, 4 và 8, một hồi quy logistic dùng spline cho cột số, và một XGBoost độ sâu 3. Các dự đoán được trộn theo thứ hạng. ROC-AUC OOF của tập hợp này là 0,94762.
+
+\subsection{Đặc trưng phần thập phân}
+Nhóm bổ sung sáu đặc trưng lấy từ phần thập phân của các cột số (decimal fraction) cùng một số đặc trưng tương tác phi tuyến như \code{log_amt_rel_balance} và \code{velocity_x_risk}. Phiên bản này đạt ROC-AUC OOF 0,94792 và điểm công khai 0,94918, là kết quả tốt nhất của nhánh học máy.
+
+\section{Nhánh học sâu}
+\subsection{MLP cơ sở}
+Cột số và nhị phân được chuẩn hoá bằng \code{StandardScaler}, năm cột phân loại được mã hoá one-hot, cho 54 đầu vào. Mạng có cấu trúc 54-128-64-1 với ReLU và dropout 0,20 và 0,10, hàm mất mát \code{BCEWithLogitsLoss}, bộ tối ưu AdamW với tốc độ học $10^{-3}$, batch 4096 và dừng sớm theo ROC-AUC kiểm định. Mô hình đạt ROC-AUC 0,944622 và AP 0,484340 trên tập kiểm định 20 phần trăm.
+
+\subsection{So sánh các biến thể}
+Nhóm thử thêm TabNet \cite{tabnet}, MLP với trọng số lớp (\code{pos_weight} khoảng 58,88) và MLP với embedding cho cột phân loại. Bảng~\ref{tab_dl_holdout} cho thấy không biến thể nào vượt MLP cơ sở trên tập kiểm định này.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{\uppercase{DL trên tập kiểm định 20\%}}
+\label{tab_dl_holdout}
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Mô hình & ROC-AUC & AP \\
+\midrule
+MLP cơ sở & 0,944622 & 0,484340 \\
+MLP trọng số lớp & 0,944596 & 0,480716 \\
+MLP embedding phân loại & 0,944339 & 0,482583 \\
+TabNet & 0,943122 & 0,479909 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MLP cơ sở được huấn luyện lại trên toàn bộ 699960 dòng trong 9 epoch và cho điểm công khai 0,94263, thấp hơn nhánh học máy.
+
+\subsection{Đánh giá lại trên 5 fold chung}
+Khi chạy lại trên 5 fold chung, MLP cơ sở chỉ đạt ROC-AUC OOF 0,94256, thấp hơn con số 0,94462 trên phép chia một lần. Như vậy phép chia một lần cho kết quả lạc quan hơn trung bình. Thêm các đặc trưng của nhánh học máy vào MLP không cải thiện (0,94225).
+
+Hướng cải thiện có hiệu quả là biểu diễn lại cột số bằng embedding tuần hoàn (PLR) \cite{plr}. Mỗi giá trị số $x$ được ánh xạ qua các hàm sin và cos với tần số lấy ngẫu nhiên từ phân phối chuẩn có độ lệch chuẩn $\sigma$, rồi qua một lớp tuyến tính và ReLU. Tham số $\sigma$ điều khiển mức độ chi tiết mà mạng nhìn được. Bảng~\ref{tab_dl_cv} tóm tắt kết quả.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{\uppercase{DL trên 5 fold chung (ROC-AUC OOF)}}
+\label{tab_dl_cv}
+\centering
+\footnotesize
+\begin{tabular}{lc}
+\toprule
+Mô hình & OOF AUC \\
+\midrule
+MLP cơ sở (one-hot) & 0,94256 \\
+PLR, $\sigma$=0,1 & 0,94332 \\
+PLR, $\sigma$=1 & 0,94516 \\
+PLR, $\sigma$=1, điều chuẩn & 0,94578 \\
+PLR, $\sigma$=3, điều chuẩn & 0,94544 \\
+PLR, $\sigma$=3, điều chuẩn, 3 hạt giống & 0,94707 \\
+PLR, $\sigma$=3, điều chuẩn, 5 hạt giống & 0,94750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Điều chuẩn gồm dropout 0,3 và 0,2, suy giảm trọng số $10^{-2}$ và tốc độ học $10^{-3}$. Trung bình nhiều hạt giống tăng AUC riêng khoảng 0,0016. Mô hình PLR với 5 hạt giống (0,94750) gần bằng LightGBM nông tốt nhất (0,94774). Giá trị $\sigma$ lớn hơn làm mạng khác cây hơn: tương quan Spearman với LightGBM giảm từ 0,971 xuống 0,926 khi $\sigma$ tăng từ 1 lên 10, nhưng AUC riêng cũng giảm.
+
+\section{Kết hợp học máy và học sâu}
+\subsection{Phương pháp}
+Hai nhánh ban đầu không dùng chung phép chia, và nhánh học sâu không có dự đoán OOF, nên chưa thể trộn đúng cách. Nhóm đưa cả hai về 5 fold chung với hạt giống 9. Mỗi mô hình sinh ra xác suất OOF trên 699960 dòng huấn luyện và xác suất kiểm tra là trung bình của 5 fold.
+
+Dự đoán được chuyển thành thứ hạng trong $[0,1]$ rồi lấy tổng có trọng số. Dùng thứ hạng loại bỏ khác biệt về thang xác suất giữa cây và mạng nơ-ron, và không ảnh hưởng ROC-AUC vì chỉ số này chỉ phụ thuộc thứ tự. Trọng số được tối ưu trên OOF và co về trọng số đều (hệ số 0,7 và 0,3) để giảm quá khớp.
+
+Để tránh đánh giá lạc quan, phương án kết hợp được chọn bằng kiểm định chéo lồng nhau: trọng số hoặc mô hình meta học trên 4 fold rồi chấm trên fold còn lại. Điểm trên bảng xếp hạng không được dùng để chọn.
+
+\subsection{Kết quả kiểm định chéo}
+Bảng~\ref{tab_blend} so sánh các phương án. Cột Tăng là mức tăng AUC so với ML-only, tức tập hợp 5 mô hình học máy. Phương án \code{rw_all_foldrank} gồm 15 mô hình, trong đó có LightGBM thêm 13 đặc trưng đếm tần suất tính trên cả train và test, CatBoost và nhiều biến thể MLP-PLR, và xếp hạng trong từng fold.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{\uppercase{Kết hợp mô hình (kiểm định chéo lồng nhau)}}
+\label{tab_blend}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Phương án & AUC TB fold & Tăng \\
+\midrule
+ML-only (5 mô hình) & 0,94784 & -- \\
+ML + 1 DL tốt nhất & 0,94839 & +0,00055 \\
+ML + 4 DL (v1) & 0,94852 & +0,00068 \\
+Stack hồi quy logistic & 0,94850 & +0,00066 \\
+v2 (15 mô hình) & 0,94877 & +0,00093 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phương án v1 thắng ML-only ở cả 5 fold. Phương án v2 thắng v1 ở cả 5 fold với mức tăng 0,00024. Ba cách trộn khác nhau (trung bình xếp hạng, stack, hill-climbing) cho kết quả chênh nhau cỡ 0,0001, nên mức tăng đến từ việc thêm mô hình đa dạng chứ không do cách trộn. Trong trọng số học được của v2, nhóm học máy chiếm khoảng 0,55 và nhóm học sâu chiếm khoảng 0,45, nghĩa là học sâu đóng góp đáng kể.
+
+\section{Kết quả trên bảng xếp hạng công khai}
+Bảng~\ref{tab_lb} tổng hợp điểm công khai của các bài nộp chính. Điểm công khai chỉ tính trên một phần tập kiểm tra, nên điểm riêng tư có thể khác.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{\uppercase{Điểm công khai trên Kaggle}}
+\label{tab_lb}
+\centering
+\footnotesize
+\begin{tabular}{llc}
+\toprule
+Nhánh & Bài nộp & Điểm \\
+\midrule
+ML & Cơ sở (hồi quy logistic + LightGBM) & 0,94592 \\
+ML & Thêm đặc trưng + trọng số lớp & 0,94596 \\
+ML & LightGBM 5 fold & 0,94697 \\
+ML & Tập hợp cây nông & 0,94812 \\
+ML & Cây nông + đặc trưng thập phân & 0,94918 \\
+ML+DL & Co-training (nhãn giả) & 0,94795 \\
+DL & MLP cơ sở & 0,94263 \\
+ML & ML-only, cùng quy trình kết hợp & 0,94930 \\
+ML+DL & Kết hợp v1 & 0,94972 \\
+\textbf{ML+DL} & \textbf{Kết hợp v2} & \textbf{0,94988} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mô hình kết hợp v2 đạt 0,94988, cao hơn nhánh học máy tốt nhất trước đó (0,94918) là 0,00070 và cao hơn ML-only cùng quy trình (0,94930) là 0,00058. Hướng cải thiện trên bảng xếp hạng cùng chiều với kiểm định chéo. Thử nghiệm co-training dùng nhãn giả với ngưỡng cố định chỉ đạt 0,94795, thấp hơn nhánh học máy gốc, nên không được dùng.
+
+\section{Thảo luận và hạn chế}
+Mức tăng nhờ kết hợp là nhỏ, +0,00070 trên điểm công khai và +0,00093 trên kiểm định chéo so với ML-only. Nhiều thử nghiệm không có tác dụng: lấy trung bình nhiều hạt giống cho LightGBM nông hầu như không đổi dự đoán (Spearman 0,9987), CatBoost yếu hơn LightGBM khoảng 0,001, và trọng số lớp trong MLP không cải thiện. Hạn chế của kết quả gồm:
+\begin{itemize}
+\item Early stopping và việc chọn trọng số dùng chung các fold, nên kiểm định chéo lồng nhau chỉ loại phần lạc quan của bước trộn, chưa loại phần lạc quan khi chọn cấu hình mô hình.
+\item Cấu hình DL ($\sigma$, điều chuẩn) được chọn dựa trên cùng OOF, và v2 chọn trong nhiều mô hình hơn v1, nên độ lạc quan có thể lớn hơn một chút.
+\item Điểm công khai chỉ dựa trên một phần tập kiểm tra.
+\item Nhóm chưa thử TabNet trên các fold chung, CatBoost trên GPU và đặc trưng đếm tần suất cho nhánh học sâu.
+\end{itemize}
+
+\section{Kết luận}
+Báo cáo xây dựng hệ thống phát hiện gian lận thẻ tín dụng gồm hai nhánh dùng chung quy trình đánh giá. Nhánh học máy dùng tập hợp cây nông và đặc trưng phần thập phân, đạt 0,94918. Nhánh học sâu cần biểu diễn cột số bằng embedding tuần hoàn mới cạnh tranh được, đạt ROC-AUC OOF 0,94750 khi trung bình 5 hạt giống. Kết hợp hai nhánh bằng trung bình xếp hạng cho điểm công khai 0,94988, là kết quả tốt nhất của nhóm. Hướng tiếp theo là thử TabNet và CatBoost GPU trên các fold chung, và mở rộng đặc trưng đếm tần suất sang nhánh học sâu.
+
+\section*{Lời cảm ơn}
+Nhóm cảm ơn ban tổ chức Kaggle Playground Series đã cung cấp dữ liệu và nền tảng chấm điểm.
+
+\balance
+
+\begin{thebibliography}{1}
+
+\bibitem{kaggle}
+Kaggle, ``Playground Series - Season 6, Episode 11,'' 2026. [Online]. Available: \url{https://www.kaggle.com/competitions/playground-series-s6e11}
+
+\bibitem{lightgbm}
+G.~Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Proc. NeurIPS}, 2017, pp. 3146--3154.
+
+\bibitem{xgboost}
+T.~Chen and C.~Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. ACM SIGKDD}, 2016, pp. 785--794.
+
+\bibitem{tabnet}
+S.~{\"O}.~Arik and T.~Pfister, ``TabNet: Attentive interpretable tabular learning,'' in \emph{Proc. AAAI}, 2021, pp. 6679--6687.
+
+\bibitem{plr}
+Y.~Gorishniy, I.~Rubachev, and A.~Babenko, ``On embeddings for numerical features in tabular deep learning,'' in \emph{Proc. NeurIPS}, 2022.
+
+\end{thebibliography}
+
+\end{document}
